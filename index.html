@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PhishGuard Edu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <h1>PhishGuard Edu</h1>
+    <p>Interactive Security Awareness Training</p>
+  </div>
+</header>
+
+<!-- MODE SELECTION -->
+<section id="modeSelection" class="mode-selection">
+  <h2>Select Training Mode</h2>
+  <p>Choose how you want to experience the simulation.</p>
+
+  <div class="mode-buttons">
+    <button class="btn safe" onclick="startGuidedMode()">Guided Training</button>
+    <button class="btn danger" onclick="startAssessmentMode()">Assessment Mode</button>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<main id="gameContainer" class="container hidden">
+
+  <div class="top-bar">
+    <span id="progressText">Scenario 1 of X</span>
+    <span id="scoreText">Score: 0</span>
+  </div>
+
+  <div class="disclaimer">
+    Educational simulation only. All scenarios are fictional.
+  </div>
+
+  <div class="training-toggle">
+    <label>
+      <input type="checkbox" id="trainingModeToggle" disabled />
+      Enable Guided Analysis
+    </label>
+  </div>
+
+  <section class="scenario-box">
+    <h2 id="scenarioTitle"></h2>
+    <div id="scenarioContent"></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn safe" onclick="submitAnswer('legitimate')">Proceed</button>
+    <button class="btn danger" onclick="submitAnswer('phishing')">Report</button>
+  </div>
+
+  <div id="feedback" class="feedback hidden">
+    <p id="feedbackText"></p>
+    <button class="btn neutral" onclick="nextScenario()">Next Scenario</button>
+  </div>
+
+</main>
+
+<!-- RESULTS -->
+<section id="results" class="results hidden">
+  <h2>Training Complete</h2>
+  <p id="finalScore"></p>
+  <button class="btn safe" onclick="reviewExplanations()">Review Explanations</button>
+  <button class="btn neutral" onclick="showCertificate()">View Certificate</button>
+</section>
+
+<!-- REVIEW -->
+<section id="review" class="review hidden"></section>
+
+<!-- CERTIFICATE -->
+<section id="certificateSection" class="certificate hidden">
+  <h2>Certificate of Completion</h2>
+  <p id="certScore"></p>
+  <p id="certDate"></p>
+</section>
+
+<footer class="footer">
+  Created by Oluwasina Asaolu © 2026
+</footer>
+
+<script src="scenarios.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
